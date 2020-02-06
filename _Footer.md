@@ -1,1 +1,0 @@
-![Tutorial V1](https://github.com/dianahaider/q2-comp/blob/master/tutorial/tutorial_v1.svg)
