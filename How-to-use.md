@@ -69,11 +69,14 @@ This function allows to visually compare the differential abundance of the most 
 ```
 qiime compare taxo-variability \
   --i-taxonomy classification1.qza classification2.qza classification3.qza \
-  --i-tables 
+  --i-tables table1.qza table2.qza table3.qza
   --p-labels Method1 Method2 Method3
+  --p-quantile 0.75
   --o-visualization visualization.qzv
 ```
 <b>Output artifacts:</b>
 <ul>
   <li> <span style="background-color:#00FEFE">visualization.qzv</span> <a href="https://github.com/dianahaider/q2-comp/wiki">view</a> | <a href="https://github.com/dianahaider/q2-comp/wiki">download</a> </li>
 </ul>
+
+In this example, the quantile is set to 0.75, meaning only the top 25% of most variable taxa will be plotted.
