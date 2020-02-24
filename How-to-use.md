@@ -60,7 +60,15 @@ qiime comp denoise \
 
 ## Taxonomy
 
-This functions xyz Blblalblablalbalblabla
+Classifications are the qza output from running qiime feature-classifier (qiime format FeatureData[Taxonomy]). 
+
+Frequency feature tables are the qza output from running any kind of clustering, or normalization (qiime format FeatureTable[Frequency]). 
+
+This function allows to visually compare the differential abundance of the most variable tax
+
+the assignment of taxonomy from the same dataset
+  usingeither different clustering methods, or different reference datasets
+  forclassification.
 
 ```
 qiime compare taxo-variability \
