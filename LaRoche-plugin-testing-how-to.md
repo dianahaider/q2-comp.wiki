@@ -5,7 +5,9 @@ First of all THANK YOU for trying the plugin it's appreciated and I would love t
 ## Why would I use your plugin?
 QIIME2 allows you to analyze your microbiome data using visualizations and statistical tools, and provides you pretty neat analyses. The tiny problem is that because the field of high-throughput data analysis is still young, we don't have state-of-the-art rules yet. Therefore, it can get confusing to interpret results, if we're unsure about how we got them.
 
-Generally speaking, when you analyze a microbiome, 
+Generally speaking, when you analyze a microbiome, you extract DNA from a sample, amplify it and sequence it. The sequencer returns massive arrays of DNA reads with their respective counts in each sample. Common first steps in the analysis is to cluster the sequences into relevant microbial units to 1) reduce the size of the data 2) correct for sequencer errors. Traditionally, DNA reads were clustered into operational taxonomic units (OTUs), which group sequences based on a threshold of shared similarity (usually 97%). More recently, advanced computational algorithms cluster sequences into amplicon sequence variants (ASVs) which are trusted to be more accurate than OTUs because they use quality scores to determine the likelihood that a sequence is an artifact rather than a rare read. Therefore, the mix of method results in confused users and reduced reproducibility between studies due to methodological differences. 
+
+q2-comp allows to compare clusters DNA reads to determine the similarity between methods, and to examine how your specific dataset is sensitive to clustering parameters.
 
 ## Getting Started
 Here's how you can run the plugin to compare your DADA2/Deblur, normalization and/or classification methods from QIIME2!
@@ -26,94 +28,4 @@ cd Diana/Qiime2
 
 Once this is done, you're pretty much set to start doing some fun analyses.
 
-## Alpha
-
-Feature tables of frequency or alpha diversity indices artifacts can be compared through three visualizations and one table. The pairwise plot shows the correlation between each pair of samples between each method, and the density plot of each method is displaned in the diagonale. The raincloud plot shows both the density plot and a box plot for each method.
-
-All plots can be colored by a categorical metadata column, the palette of colors can be changed, the style and context of the plot can also be specified optionally. Labels can also be provided to identify each input table.
-
-Cool trick: it can also produce simpler visualizations such as box plots or violin plots if that's your preference. All plots can be colored by categorical metadata colummns, but this is optional.
-
-```
-qiime comp alpha-frequency \
-  --i-tables table1.qza table2.qza table3.qza \
-  --m-metadata METADATA.txt \
-  --p-metadata-col depth \
-  --p-labels DADA2_maxee1 DADA2_maxee2 DADA2_maxee3
-  --o-visualization visualization_frequency.qzv
-```
-<b>Output artifacts:</b>
-<p>
-  <ul>
-    <li> visualization_frequency.qzv <a href="https://github.com/dianahaider/q2-comp/wiki">view</a> | <a href="https://github.com/dianahaider/q2-comp/wiki">download</a>
-    </li>
-  </ul>
-</p>
-
-
-
-
-
-```
-qiime comp alpha-index \
-  --i-alpha-diversity-index shannon1.qza shannon2.qza shannon3.qza \
-  --m-metadata METADATA.txt \
-  --p-metadata-col depth \
-  --o-visualization visualization_index.qzv
-```
-<b>Output artifacts:</b>
-<ul>
-  <li>visualization_index.qzv <a href="https://github.com/dianahaider/q2-comp/wiki">view</a> | <a href="https://github.com/dianahaider/q2-comp/wiki">download</a>
-</ul>
-
-And just def
-
-```
-qiime comp alpha-core \
-  --i-tables table1.qza table2.qza table3.qza \
-  --i-alpha-diversity shannon1.qza shannon2.qza shannon3.qza \
-  --m-metadata METADATA.txt \
-  --p-metadata-col depth \
-  --o-visualization visualization_index.qzv
-  --o-visualization visualization_frequency.qzv
-  --o-visualization visualization_merged.qzv
-
-```
-
-<b>Output artifacts:</b>
-<ul>
-  <li> <span style="background-color:#00FEFE">visualization_index.qzv</span> <a href="https://github.com/dianahaider/q2-comp/wiki">view</a> | <a href="https://github.com/dianahaider/q2-comp/wiki">download</a> </li>
-  <li><span style="background-color:#00FEFE">visualization_frequency.qzv</span> <a href="https://github.com/dianahaider/q2-comp/wiki">view</a> | <a href="https://github.com/dianahaider/q2-comp/wiki">download</a></li>
-  <li><span style="background-color:#00FEFE">visualization_merged.qzv</span> <a href="https://github.com/dianahaider/q2-comp/wiki">view</a> | <a href="https://github.com/dianahaider/q2-comp/wiki">download</a></li>
-</ul>
-
-## Denoise
-
-This functions xyz Blblalblablalbalblabla
-
-```
-qiime comp denoise \
-  --i-stats stats1.qza stats.qza stats.qza \
-  --p-labels Method1 Method2 Method3
-  --o-visualization visualization.qzv
-```
-<b>Output artifacts:</b>
-<ul>
-  <li> <span style="background-color:#00FEFE">visualization.qzv</span> <a href="https://github.com/dianahaider/q2-comp/wiki">view</a> | <a href="https://github.com/dianahaider/q2-comp/wiki">download</a> </li>
-</ul>
-
-## Taxonomy
-
-This functions xyz Blblalblablalbalblabla
-
-```
-qiime compare taxo-variability \
-  --i-stats stats1.qza stats.qza stats.qza \
-  --p-labels Method1 Method2 Method3
-  --o-visualization visualization.qzv
-```
-<b>Output artifacts:</b>
-<ul>
-  <li> <span style="background-color:#00FEFE">visualization.qzv</span> <a href="https://github.com/dianahaider/q2-comp/wiki">view</a> | <a href="https://github.com/dianahaider/q2-comp/wiki">download</a> </li>
-</ul>
-
+Click [here](https://github.com/dianahaider/q2-comp/wiki/How-to-use) for the rest of the tutorial!
