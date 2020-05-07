@@ -15,7 +15,7 @@ Here's how you can run the plugin to compare your DADA2/Deblur, normalization an
 I created a new environment on the workstation to make sure I don't break the current QIIME2 environment. In general, you want different environments for different projects. The first step is to activate the environment that has the plugin:
 
 ```
-conda activate q2-plugin-test
+conda activate q2-comp-test
 ```
 
 This might take more time than activating the regular qiime2, it's normal!
