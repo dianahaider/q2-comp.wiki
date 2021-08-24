@@ -35,7 +35,7 @@ The structure of your folders should look like this
         `-- manifest.txt     # Manifest file
         `-- run*_            # Fastqs
     `-- METADATA.txt         # The metadata file
-|-- qiime_results            # Folder containing the results
+|-- qiime_artifacts          # Folder containing the results
     `-- reads.qza            # Reads artifact imported in QIIME2
 
 ```
